@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: student-results
+  labels:
+    app: student-results
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: student-results
+  template:
+    metadata:
+      labels:
+        app: student-results
+    spec:
+      containers:
+        - name: student-results
+          image: IMAGE_PLACEHOLDER
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
